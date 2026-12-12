@@ -45,13 +45,20 @@ async function runAll() {
 
   // HTML report
   const rows = allResults.flatMap(s =>
-    s.results.map(t => `
+    s.results.map(t => {
+      let screenshotHtml = '';
+      if (t.screenshot && fs.existsSync(t.screenshot)) {
+        const imgData = fs.readFileSync(t.screenshot).toString('base64');
+        screenshotHtml = `<br><img src="data:image/png;base64,${imgData}" style="max-width:480px;border:1px solid #e2e8f0;border-radius:4px;margin-top:8px;" alt="screenshot">`;
+      }
+      return `
       <tr class="${t.status === 'PASS' ? 'pass' : 'fail'}">
         <td>${s.story}</td>
-        <td>${t.name}</td>
+        <td>${t.name}${screenshotHtml}</td>
         <td><span class="badge">${t.status}</span></td>
         <td>${t.error || '-'}</td>
-      </tr>`)
+      </tr>`;
+    })
   ).join('');
 
   const html = `<!DOCTYPE html>

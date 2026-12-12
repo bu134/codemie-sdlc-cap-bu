@@ -1,6 +1,6 @@
 {
-  "runAt": "2026-12-12T04:33:57.661Z",
-  "duration": "3.3s",
+  "runAt": "2026-12-12T04:39:09.391Z",
+  "duration": "2.4s",
   "summary": {
     "total": 6,
     "passed": 6,
@@ -12,27 +12,33 @@
       "results": [
         {
           "name": "App loads at localhost:3000",
-          "status": "PASS"
+          "status": "PASS",
+          "screenshot": "C:\\Users\\AbhishekUdayashankar\\codemie-sdlc-cap-bu\\tests\\results\\screenshots\\01-app-loaded.png"
         },
         {
           "name": "POST /api/auth/register returns valid response",
-          "status": "PASS"
+          "status": "PASS",
+          "screenshot": null
         },
         {
           "name": "POST /api/auth/login returns JWT token",
-          "status": "PASS"
+          "status": "PASS",
+          "screenshot": null
         },
         {
           "name": "POST /api/todos creates todo with correct response shape",
-          "status": "PASS"
+          "status": "PASS",
+          "screenshot": "C:\\Users\\AbhishekUdayashankar\\codemie-sdlc-cap-bu\\tests\\results\\screenshots\\04-todo-created.png"
         },
         {
           "name": "GET /api/todos returns array of todos",
-          "status": "PASS"
+          "status": "PASS",
+          "screenshot": null
         },
         {
           "name": "GET /api/todos without auth returns 401 Unauthorized",
-          "status": "PASS"
+          "status": "PASS",
+          "screenshot": null
         }
       ]
     }
