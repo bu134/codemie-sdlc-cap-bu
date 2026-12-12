@@ -1,0 +1,40 @@
+{
+  "runAt": "2026-12-12T04:33:57.661Z",
+  "duration": "3.3s",
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "suites": [
+    {
+      "story": "EPMCDMETST-78391",
+      "results": [
+        {
+          "name": "App loads at localhost:3000",
+          "status": "PASS"
+        },
+        {
+          "name": "POST /api/auth/register returns valid response",
+          "status": "PASS"
+        },
+        {
+          "name": "POST /api/auth/login returns JWT token",
+          "status": "PASS"
+        },
+        {
+          "name": "POST /api/todos creates todo with correct response shape",
+          "status": "PASS"
+        },
+        {
+          "name": "GET /api/todos returns array of todos",
+          "status": "PASS"
+        },
+        {
+          "name": "GET /api/todos without auth returns 401 Unauthorized",
+          "status": "PASS"
+        }
+      ]
+    }
+  ]
+}

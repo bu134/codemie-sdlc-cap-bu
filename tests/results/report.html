@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Test Report</title>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; margin: 40px; background: #f5f5f5; }
+  h1 { color: #333; } .summary { background: white; padding: 20px; border-radius: 8px; margin-bottom: 24px; display: flex; gap: 32px; }
+  .stat { text-align: center; } .stat .num { font-size: 2.5rem; font-weight: bold; }
+  .total .num { color: #333; } .pass-stat .num { color: #22c55e; } .fail-stat .num { color: #ef4444; }
+  table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; }
+  th { background: #1e293b; color: white; padding: 12px 16px; text-align: left; }
+  td { padding: 12px 16px; border-bottom: 1px solid #e2e8f0; }
+  tr.pass { background: #f0fdf4; } tr.fail { background: #fef2f2; }
+  .badge { padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: 12px; }
+  tr.pass .badge { background: #dcfce7; color: #16a34a; }
+  tr.fail .badge { background: #fee2e2; color: #dc2626; }
+  .meta { color: #64748b; font-size: 14px; margin-bottom: 24px; }
+</style></head>
+<body>
+  <h1>Puppeteer Test Execution Report</h1>
+  <p class="meta">Generated: 2026-12-12T04:33:57.662Z &nbsp;|&nbsp; Duration: 3.3s &nbsp;|&nbsp; Repo: bu134/codemie-sdlc-cap-bu</p>
+  <div class="summary">
+    <div class="stat total"><div class="num">6</div><div>Total</div></div>
+    <div class="stat pass-stat"><div class="num">6</div><div>Passed</div></div>
+    <div class="stat fail-stat"><div class="num">0</div><div>Failed</div></div>
+  </div>
+  <table><thead><tr><th>Story</th><th>Test Case</th><th>Status</th><th>Error</th></tr></thead>
+  <tbody>
+      <tr class="pass">
+        <td>EPMCDMETST-78391</td>
+        <td>App loads at localhost:3000</td>
+        <td><span class="badge">PASS</span></td>
+        <td>-</td>
+      </tr>
+      <tr class="pass">
+        <td>EPMCDMETST-78391</td>
+        <td>POST /api/auth/register returns valid response</td>
+        <td><span class="badge">PASS</span></td>
+        <td>-</td>
+      </tr>
+      <tr class="pass">
+        <td>EPMCDMETST-78391</td>
+        <td>POST /api/auth/login returns JWT token</td>
+        <td><span class="badge">PASS</span></td>
+        <td>-</td>
+      </tr>
+      <tr class="pass">
+        <td>EPMCDMETST-78391</td>
+        <td>POST /api/todos creates todo with correct response shape</td>
+        <td><span class="badge">PASS</span></td>
+        <td>-</td>
+      </tr>
+      <tr class="pass">
+        <td>EPMCDMETST-78391</td>
+        <td>GET /api/todos returns array of todos</td>
+        <td><span class="badge">PASS</span></td>
+        <td>-</td>
+      </tr>
+      <tr class="pass">
+        <td>EPMCDMETST-78391</td>
+        <td>GET /api/todos without auth returns 401 Unauthorized</td>
+        <td><span class="badge">PASS</span></td>
+        <td>-</td>
+      </tr></tbody></table>
+</body></html>
