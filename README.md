@@ -1,149 +1,109 @@
-# Todo App — AI-Driven SDLC Capstone (CodeMie + Claude Code)
+# Todo List App
 
-A full-stack Todo List application enhanced through an AI-Assistant Driven SDLC pipeline built on the CodeMie platform (EPAM AI/Run). This repository is the subject application for the capstone project demonstrating agentic AI orchestration across all SDLC phases.
+A full-stack Todo List web application built with Node.js, Express, and SQLite.
 
-## Project Overview
+## Features
 
-The base application is a vanilla HTML/CSS/JS Todo app enhanced with:
-- **Backend**: Node.js + Express REST API
-- **Database**: SQLite with WAL mode for persistence
-- **Authentication**: JWT-based user registration and login (bcryptjs + jsonwebtoken)
-- **Frontend**: Original vanilla JS updated to call the backend API
+- ✅ REST API backend (Node.js + Express)
+- ✅ SQLite database persistence via better-sqlite3
+- ✅ Full CRUD operations (Create, Read, Update, Delete)
+- ✅ Inline editing (double-click to edit)
+- ✅ Completion toggle
+- ✅ Input validation and error handling
+- ✅ Responsive UI (vanilla HTML/CSS/JS)
 
-## Tech Stack
+## Prerequisites
 
-| Layer | Technology |
-|---|---|
-| Runtime | Node.js v18+ |
-| Framework | Express 4.x |
-| Database | SQLite (better-sqlite3) |
-| Auth | JWT (jsonwebtoken + bcryptjs) |
-| Testing | Puppeteer (E2E with Page Object Model) |
-| CI Tooling | npm scripts |
+- Node.js >= 16
+- npm >= 8
+
+## Quick Start
+
+### Option 1 — Automated deployment script
+
+```bash
+bash deploy/deploy-local.sh
+```
+
+### Option 2 — Manual steps
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Initialise the database
+node scripts/init-db.js
+
+# 3. Start the server
+npm start
+```
+
+### Option 3 — Using Make
+
+```bash
+make install
+make init-db
+make start
+```
+
+## Access the App
+
+Open your browser and navigate to: **http://localhost:3000**
+
+## API Endpoints
+
+| Method | Endpoint       | Description        | Status |
+|--------|----------------|--------------------|--------|
+| GET    | /api/todos     | Get all todos      | 200    |
+| POST   | /api/todos     | Create a new todo  | 201    |
+| PUT    | /api/todos/:id | Update a todo      | 200    |
+| DELETE | /api/todos/:id | Delete a todo      | 204    |
 
 ## Project Structure
 
 ```
-codemie-sdlc-cap-bu/
+todo-app/
 ├── server.js              # Express app entry point
-├── package.json           # Dependencies and npm scripts
-├── .env.example           # Required environment variables
+├── package.json           # Dependencies and scripts
+├── Makefile               # Make targets
+├── README.md              # This file
 ├── db/
-│   ├── schema.sql         # SQLite schema (users, categories, todos)
-│   └── database.js        # Singleton DB connection with WAL mode
+│   └── database.js        # SQLite connection and schema
 ├── routes/
-│   ├── auth.js            # POST /api/auth/register, /api/auth/login
-│   └── todos.js           # CRUD /api/todos + PATCH /:id/position
-├── middleware/
-│   └── auth.js            # JWT Bearer token verification
-├── public/                # Frontend static files (index.html, CSS, JS)
+│   └── todos.js           # REST API route handlers
+├── public/
+│   ├── index.html         # Frontend HTML
+│   ├── style.css          # Frontend styles
+│   └── app.js             # Frontend fetch() CRUD logic
 ├── scripts/
-│   ├── build.sh           # Linux/macOS build script
-│   ├── build.bat          # Windows build script
-│   └── init-db.js         # Database initialisation script
-└── tests/
-    ├── runner.js           # Test runner — produces JSON + HTML report
-    ├── features/           # Gherkin BDD feature files
-    └── puppeteer/          # Puppeteer E2E test specs (Page Object Model)
+│   ├── build.sh           # Build and package script
+│   ├── init-db.js         # Database initialisation
+│   └── validate.js        # Dependency validation
+└── deploy/
+    ├── deploy-local.sh    # Local deployment script
+    ├── healthcheck.js     # Server health check
+    └── .env.example       # Environment variable template
 ```
 
-## Setup
-
-### Prerequisites
-- Node.js v18 or later
-- npm v9 or later
-
-### Installation
+## Running Tests
 
 ```bash
-# Clone the repository
-git clone https://github.com/bu134/codemie-sdlc-cap-bu.git
-cd codemie-sdlc-cap-bu
-
-# Install dependencies
-npm install
-
-# Configure environment
-cp .env.example .env
-# Edit .env and set JWT_SECRET to a strong random string
-
-# Initialise the database
-node scripts/init-db.js
+npm test
 ```
 
-### Running the Application
+## Health Check
+
+After starting the server, verify it is running:
 
 ```bash
-# Start the server
-npm start
-
-# Server starts at http://localhost:3000
+node deploy/healthcheck.js
 ```
 
-### Running Tests
+## JIRA Stories
 
-```bash
-# Run all Puppeteer E2E tests
-node tests/runner.js
+- [EPMCDMETST-83876](https://jiraeu.epam.com/browse/EPMCDMETST-83876) — Backend REST API
+- [EPMCDMETST-83882](https://jiraeu.epam.com/browse/EPMCDMETST-83882) — Full CRUD Frontend UI
 
-# Results written to:
-#   tests/results/report.json
-#   tests/results/report.html  (includes screenshots)
-```
+## EPIC
 
-## API Reference
-
-### Authentication
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/auth/register` | Register a new user, returns JWT |
-| POST | `/api/auth/login` | Login, returns JWT |
-
-### Todos (requires `Authorization: Bearer <token>`)
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/todos` | List todos (supports `?search=`, `?priority=`, `?category=`) |
-| POST | `/api/todos` | Create a todo |
-| PUT | `/api/todos/:id` | Update a todo |
-| DELETE | `/api/todos/:id` | Delete a todo |
-| PATCH | `/api/todos/:id/position` | Reorder a todo |
-
-## SDLC Pipeline
-
-This codebase was produced by a 9-phase AI-driven SDLC pipeline on the CodeMie platform:
-
-| Phase | AI Assistant | Output |
-|---|---|---|
-| 1 — Requirements | Requirement Assistant | JIRA EPIC + 8 user stories |
-| 2 — Plan | Plan Assistant | Project plan (Confluence) |
-| 3 — Design | Design Assistant | Architecture, HLD, LLD, Wireframes (Confluence) |
-| 4 — Code | Claude Code CLI | Feature branches + Pull Requests (GitHub) |
-| 5 — Code Review | Code Review Assistant | Review findings on JIRA tickets |
-| 6 — Build | Build Assistant | Build scripts + package.json (GitHub) |
-| 7 — Testing | Test Assistant | Gherkin features + Puppeteer specs + HTML report |
-| 8 — Deployment | Deployment Assistant | Deployment guide (Confluence) |
-| 9 — Documentation | Documentation Assistant | FRD + Release Notes (Confluence) |
-
-The pipeline uses a single SDLC Orchestrator with configurable Human-in-the-Loop (HITL) control, MCP integrations for JIRA/GitHub/Confluence, and two reusable Skills (`confluence-content-format`, `sdlc-scope-tracking`).
-
-## Environment Variables
-
-| Variable | Description | Default |
-|---|---|---|
-| `PORT` | Server port | `3000` |
-| `JWT_SECRET` | Secret key for JWT signing | *(required)* |
-| `JWT_EXPIRES` | JWT expiry duration | `24h` |
-| `DB_PATH` | SQLite database file path | `./db/todo.db` |
-
-## Implemented Stories (Run 1)
-
-| JIRA Key | Story | PR |
-|---|---|---|
-| EPMCDMETST-78391 | Backend DB Persistence — Express + SQLite | PR #1 |
-| EPMCDMETST-78392 | User Registration and Login with JWT | PR #2 |
-
-## License
-
-Internal EPAM capstone project — not for public distribution.
+- [EPMCDMETST-83875](https://jiraeu.epam.com/browse/EPMCDMETST-83875) — Todo List Web App Full-Stack Enhancement
