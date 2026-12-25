@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ============================================================
+   [REVIEW][MINOR] Missing `<meta name="viewport">` Tag
+   File: public/index.html | Concern: Responsive Design / Mobile
+   ============================================================
+   Without a viewport meta tag, mobile browsers render the page
+   at desktop width and scale it down, breaking the responsive
+   CSS rules in style.css.
+
+   FIX – inside <head>:
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   ============================================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Todo List</h1>
+    <div class="add-todo">
+<!-- ============================================================
+   [REVIEW][MAJOR] Input Missing `aria-label` or Associated `<label>`
+   File: public/index.html | Concern: Accessibility (A11y)
+   ============================================================
+   The text input has no visible <label> element and no aria-label
+   attribute. Screen readers cannot identify the field's purpose,
+   failing WCAG 2.1 Success Criterion 1.3.1 (Info and Relationships).
+
+   FIX – Option A (visible label):
+     <label for="todo-input">New todo title</label>
+     <input id="todo-input" type="text" ... />
+
+   FIX – Option B (visually hidden label):
+     <input type="text" aria-label="New todo title" ... />
+   ============================================================ -->
+      <input type="text" id="todoInput" placeholder="Add a new todo..." autocomplete="off">
+<!-- ============================================================
+   [REVIEW][MINOR] Button Missing Explicit `type="submit"`
+   File: public/index.html | Concern: HTML Standards / Accessibility
+   ============================================================
+   A <button> inside a <form> defaults to type="submit" in most
+   browsers, but this is implicit behaviour. Explicit is always
+   better for clarity and cross-browser consistency.
+
+   FIX:
+     <button type="submit">Add Todo</button>
+
+   For icon-only buttons also add: aria-label="Add todo"
+   ============================================================ -->
+      <button id="addBtn">Add</button>
+    </div>
+    <div id="errorMsg" class="error-msg hidden"></div>
+<!-- ============================================================
+   [REVIEW][MINOR] Todo List Container Missing ARIA Role / Live Region
+   File: public/index.html | Concern: Accessibility (A11y)
+   ============================================================
+   When todos are added/removed dynamically, screen readers are
+   not notified of the change unless the container is an ARIA
+   live region.
+
+   FIX:
+     <ul id="todo-list" aria-live="polite" aria-label="Todo list">
+   ============================================================ -->
+    <ul id="todoList"></ul>
+    <div id="emptyState" class="empty-state hidden">No todos yet. Add one above!</div>
+  </div>
+<!-- ============================================================
+   [REVIEW][MINOR] Script Tag Missing `defer` Attribute
+   File: public/index.html | Concern: Performance / Correctness
+   ============================================================
+   Without `defer`, the browser blocks HTML parsing while it
+   downloads and executes app.js. If app.js runs before the DOM
+   is fully parsed, querySelector calls will return null.
+
+   FIX:
+     <script src="app.js" defer></script>
+
+   This also removes the need for DOMContentLoaded wrappers.
+   ============================================================ -->
+  <script src="app.js"></script>
+</body>
+</html>
