@@ -1,5 +1,24 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* ============================================================
+   [REVIEW][MINOR] No Responsive Breakpoints / Media Queries
+   File: public/style.css | Concern: Responsive Design
+   ============================================================
+   The stylesheet has no @media queries. On small screens
+   (< 480px) fixed widths or large paddings will cause horizontal
+   overflow and a broken layout.
+
+   FIX – add at the bottom of the file:
+     @media (max-width: 600px) {
+       .container {
+         padding: 1rem;
+         width: 100%;
+       }
+       input[type="text"] {
+         font-size: 16px; /* prevents iOS auto-zoom */
+       }
+     }
+   ============================================================ */
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background: #f0f2f5;
@@ -44,6 +63,22 @@ h1 {
 
 .add-todo input:focus { border-color: #4f8ef7; }
 
+/* ============================================================
+   [REVIEW][MINOR] Button Focus Styles May Be Suppressed
+   File: public/style.css | Concern: Accessibility (A11y)
+   ============================================================
+   If `outline: none` or `outline: 0` is applied to buttons or
+   inputs without a custom :focus-visible replacement, keyboard
+   users lose all visual focus indication — a WCAG 2.1 Level AA
+   failure (SC 2.4.7 Focus Visible).
+
+   FIX – replace outline removal with:
+     button:focus-visible,
+     input:focus-visible {
+       outline: 2px solid #005fcc;
+       outline-offset: 2px;
+     }
+   ============================================================ */
 .add-todo button {
   padding: 10px 20px;
   background: #4f8ef7;
@@ -135,6 +170,20 @@ li.completed .complete-btn { background: #4f8ef7; }
 
 .delete-btn:hover { opacity: 1; }
 
+/* ============================================================
+   [REVIEW][MINOR] Verify Colour Contrast Ratios (WCAG AA)
+   File: public/style.css | Concern: Accessibility (A11y)
+   ============================================================
+   Text colours must meet WCAG 2.1 AA contrast ratios:
+   - Normal text: ≥ 4.5:1
+   - Large text (≥ 18pt / 14pt bold): ≥ 3:1
+
+   ACTION: Run the palette through https://webaim.org/resources/contrastchecker/
+   Pay special attention to:
+   - Completed todo text (greyed-out / line-through style)
+   - Placeholder text colour
+   - Button text on coloured backgrounds
+   ============================================================ */
 .empty-state {
   text-align: center;
   color: #aaa;
